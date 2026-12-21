@@ -1,0 +1,8 @@
+.env
+books/
+*.pdf
+tutor.db
+index.pkl
+__pycache__/
+*.zip
+anatomy-tutor-app/

@@ -1,0 +1,5 @@
+streamlit
+openai
+pymupdf
+scikit-learn
+python-dotenv
