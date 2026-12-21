@@ -1,25 +1,33 @@
-# Anatomy tutor (starter)
+# Anatomy Tutor
 
-An agentic study partner that answers from YOUR textbooks, draws simple diagrams, saves answers as notes, and runs viva.
+An AI study tutor that answers from any textbook PDF you upload. It explains in simple words, cites page numbers, shows the book's figures, runs viva practice and saves notes.
 
-## Setup (one time)
-1. Install Python 3.10+.
-2. Open a terminal in this folder and run: `pip install -r requirements.txt`
-3. Copy `.env.example` to `.env` and put your API key in it (see the comments in the file for other providers).
-4. Create a folder called `books` and put your own PDFs in it (for example `chaurasia.pdf`, `vishram_singh.pdf`).
-5. Run: `python ingest.py` (reads the PDFs and builds the search index).
+**Live demo:** https://anatomy-tutor.onrender.com
+(The first load can take 30 to 60 seconds on free hosting. Upload a text-based PDF, one chapter works best.)
 
-## Run
-`streamlit run app.py`
+## Features
+- Answers from your book with page citations, or says "Not from your books"
+- Shows the book's own figures and draws simple diagrams
+- Viva mode with hints, weak-topic tracking and downloadable notes
 
-## Try these
-- "Explain the radial nerve"
-- Paste 10 exam questions: "Answer these for 16 marks each and save them"
-- "Start a viva on brachial plexus"
-- "What are my weak topics?"
+## Future enhancements
+- Semantic search with embeddings
+- OCR for scanned books
+- User accounts and a database to keep books and notes
+- Reading text inside figures with a vision model
+- Quiz scoring and a progress dashboard
 
-## Notes
-- Scanned PDFs (photos of pages) need OCR first, or the index will be empty.
-- The search is keyword-based (TF-IDF). If it misses things, the next upgrade is embeddings.
-- Use the books for your own study only. Do not share or upload them.
-- Answers can be wrong. Check important points in the textbook.
+## Tech
+Python, Streamlit, PyMuPDF, scikit-learn (TF-IDF), LLM via Groq. Hosted on Render.
+
+## Limitations (prototype)
+- Free hosting: it sleeps when idle and has 512 MB memory, so upload one chapter at a time
+- Text PDFs only (no OCR for scanned books)
+- Nothing is saved on the server, so download your notes before closing
+
+## Run locally
+```bash
+pip install -r requirements.txt
+cp .env.example .env   # add your LLM_API_KEY
+streamlit run app.py
+```
